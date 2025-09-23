@@ -1,0 +1,25 @@
+.App img {
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  height: auto;
+  display: block;
+}
+
+.App {
+  display: flex;
+  flex-direction: column; /* Organiza os itens em uma coluna */
+  align-items: center; /* Centraliza horizontalmente */
+  justify-content: center; /* Centraliza verticalmente */
+  min-height: 100vh; /* Garante que o app ocupe no mínimo a altura total da tela */
+  padding: 2rem;
+}
+
+.main-content {
+  background-color: var(--card-background);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 100%;
+  max-width: 400px; /* Impede que o card principal fique muito largo em telas grandes */
+}

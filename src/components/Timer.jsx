@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import "./Timer.css";
 
 function Timer({ onStart, onComplete, onStop }) {
   const [isActive, setIsActive] = useState(false);
@@ -21,7 +22,7 @@ function Timer({ onStart, onComplete, onStop }) {
 
   const handleStart = () => {
     console.log("Iniciando o timer...");
-    setSeconds(1);
+    setSeconds(minutes * 60);
     setIsActive(true);
     onStart();
   };
@@ -42,19 +43,32 @@ function Timer({ onStart, onComplete, onStop }) {
 
   return (
     <div>
-      <h2>{formatTime(seconds)}</h2>
-      <input
-        type="number"
-        placeholder="Minutos"
-        value={minutes}
-        onChange={(evento) => setMinutes(parseInt(evento.target.value))}
-      />
+      <h2 className="timer-display">{formatTime(seconds)}</h2>
+      <div className="timer-controls">
+        <input
+          className="timer-input"
+          type="number"
+          placeholder="Minutos"
+          value={minutes}
+          onChange={(evento) => setMinutes(parseInt(evento.target.value))}
+        />
+        <img
+          src="https://cdn.jsdelivr.net/gh/msikma/pokesprite@master/icons/key-item/mystery-egg.png"
+          alt="Egg"
+          className={isActive ? "egg-active egg-image" : "egg-image"}
+          style={{ marginBottom: "1.5rem", width: "120px" }}
+        />
 
-      {isActive ? (
-        <button onClick={handleStop}>Parar</button>
-      ) : (
-        <button onClick={handleStart}>Iniciar</button>
-      )}
+        {isActive ? (
+          <button className="timer-button" onClick={handleStop}>
+            Parar
+          </button>
+        ) : (
+          <button className="timer-button" onClick={handleStart}>
+            Iniciar
+          </button>
+        )}
+      </div>
     </div>
   );
 }

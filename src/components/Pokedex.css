@@ -1,0 +1,24 @@
+/* src/components/Pokedex.css */
+.pokedex-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+}
+.pokedex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 10px;
+}
+.pokedex-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.pokedex-entry span {
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}

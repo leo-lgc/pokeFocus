@@ -1,0 +1,17 @@
+.pokemon-display {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.pokemon-display img {
+  padding-bottom: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+.pokedex-entry:hover img {
+  transform: scale(1.1);
+  cursor: pointer;
+}

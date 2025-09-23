@@ -31,11 +31,11 @@ export const fetchRandomPokemon = async () => {
       throw new Error(`Pokémon ${randomPokemonName} não encontrado.`);
     const data = await response.json();
 
+    const spriteUrl = `https://cdn.jsdelivr.net/gh/msikma/pokesprite@master/pokemon-gen8/regular/${data.name}.png`;
+
     return {
       name: data.name,
-      sprite:
-        data.sprites.versions["generation-v"]["black-white"].animated
-          .front_default || data.sprites.front_default,
+      sprite: spriteUrl,
     };
   } catch (error) {
     console.error("Erro ao buscar Pokémon:", error);
