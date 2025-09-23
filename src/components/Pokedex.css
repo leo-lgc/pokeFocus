@@ -10,7 +10,7 @@
 .pokedex-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-  gap: 10px;
+  gap: 16px;
 }
 .pokedex-entry {
   display: flex;
@@ -21,4 +21,11 @@
 .pokedex-entry span {
   font-size: 0.75rem;
   text-transform: capitalize;
+}
+
+.pokedex-entry img {
+  width: 75px;
+  height: 75px;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
 }
